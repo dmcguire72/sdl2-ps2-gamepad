@@ -69,6 +69,8 @@ public:
     Ps2SdlPad(const Ps2SdlPad&) = delete;
     Ps2SdlPad& operator=(const Ps2SdlPad&) = delete;
 
+    // Mixes timing from ~100 controller queries from the EE (CPU) to the IOP
+    // to generate a hardware-backed insecure PRNG seed
     std::uint32_t getIOPTimingSeed(std::uint32_t seed);
 
     bool init(bool keep_player1_attached = false);
